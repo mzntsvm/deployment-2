@@ -1,0 +1,14 @@
+[Unit]
+Description=Cluster agent
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/cluster
+Environment=TOKEN=change-me
+ExecStart=/usr/bin/python3 /opt/cluster/agent.py
+Restart=always
+# при остановке агента гасим и его реплики
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

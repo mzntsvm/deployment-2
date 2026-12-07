@@ -1,0 +1,15 @@
+[Unit]
+Description=Cluster controller
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/cluster
+Environment=TOKEN=change-me
+Environment=HOSTS=10.0.0.2:9000,10.0.0.3:9000
+Environment=DESIRED=2
+Environment=AUTOSCALE=0
+ExecStart=/usr/bin/python3 /opt/cluster/controller.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
